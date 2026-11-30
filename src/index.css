@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #050914;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Hide scrollbars cleanly while keeping horizontal scrolling functional for long expressions */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle custom scrollbar for history list */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.18);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.35);
+}
+
+/* Slow ambient nebula drift using transform-only for 60fps */
+@keyframes ambientDriftOne {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(48px, -32px, 0) scale(1.08);
+    opacity: 0.56;
+  }
+}
+
+@keyframes ambientDriftTwo {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-44px, 36px, 0) scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+.animate-ambient-one {
+  animation: ambientDriftOne 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ambient-two {
+  animation: ambientDriftTwo 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-one,
+  .animate-ambient-two {
+    animation: none !important;
+  }
+}

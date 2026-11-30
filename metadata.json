@@ -1,0 +1,8 @@
+{
+  "name": "Instinct Precision Calculator",
+  "description": "A futuristic dark-mode calculator with character-level number animations, tactile physics, interactive lighting, and precision expression evaluation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
